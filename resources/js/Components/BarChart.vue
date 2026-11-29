@@ -25,7 +25,7 @@ onMounted(() => {
     // new Chart(elemen, pengaturan) menggambar grafik pada elemen itu
     grafik = new Chart(kanvas.value, {
         // Jenis grafik: 'bar' = batang. Ganti 'line' untuk grafik garis.
-        type: 'bar',
+        type: 'line',
         data: {
             // [...props.label] menyalin array supaya Chart.js tidak
             // berhadapan langsung dengan objek reaktif milik Vue

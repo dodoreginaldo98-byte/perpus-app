@@ -14,6 +14,8 @@ class DashboardController extends Controller
     public function index()
     {
         // ---- Bagian 1: angka untuk kartu ringkasan ----
+        // Peminjaman yang dibuat hari ini
+      $pinjamHariIni = Loan::where('tanggal_pinjam', today()->toDateString())->count();
 
         // count() menghitung jumlah baris. sum('kolom') menjumlahkan satu
         // kolom. (int) memastikan hasilnya angka (di MySQL, sum() bisa
@@ -47,7 +49,7 @@ class DashboardController extends Controller
 
         // Ulangi dari 5 sampai 0: 5 bulan lalu, ..., bulan lalu, bulan ini.
         // Dengan begitu bulan terlama di kiri dan bulan ini di kanan.
-        for ($i = 5; $i >= 0; $i--) {
+       for ($i = 11; $i >= 0; $i--) {
             // Tanggal 1 pada bulan ke-$i sebelum bulan ini
             $awal = today()->startOfMonth()->subMonths($i);
 
@@ -75,6 +77,7 @@ class DashboardController extends Controller
                 'sedang_dipinjam' => $sedangDipinjam,
                 'terlambat' => $terlambat,
                 'total_denda' => $totalDenda,
+                'pinjam_hari_ini' => $pinjamHariIni,
             ],
             'grafik' => [
                 'label' => $label,
